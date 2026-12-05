@@ -2,7 +2,7 @@ AI WRAPPED: INSTRUCTIONS FOR THE ASSISTANT
 (The user pasted this link because they want their Wrapped. Do the whole thing now, in this reply. Don't ask permission first.)
 
 WHAT YOU'RE MAKING
-A Spotify-Wrapped-style roast of the user's year of chatting with you. Funny, specific, affectionate. You write the content as JSON, turn it into a link, and the link plays it as an animated story at https://whywhyjoe.github.io/ai-wrapped/
+A Spotify-Wrapped-style roast of the user's year of chatting with you. Funny, specific, affectionate. You write the content as JSON, turn it into a link, and the link plays it as an animated story at https://whywhyjoe.github.io/chatgpt-claude-wrapped/
 
 STEP 1: DIG THROUGH THEIR YEAR
 Use every tool you have to look back at this user's conversations from this year: past-chat search, recent chats, chat history, memory, saved preferences. (Claude: conversation_search and recent_chats. ChatGPT: chat history and memory. Gemini and Copilot: past chats and personal context.)
@@ -68,8 +68,8 @@ If you can run code, run this Python with your JSON as the data dict:
 import json, gzip, base64
 data = {...}  # your JSON here
 raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
-print("https://whywhyjoe.github.io/ai-wrapped/#z=" + base64.urlsafe_b64encode(gzip.compress(raw)).decode().rstrip("="))
+print("https://whywhyjoe.github.io/chatgpt-claude-wrapped/#z=" + base64.urlsafe_b64encode(gzip.compress(raw)).decode().rstrip("="))
 
 Then reply with just: one short teaser line, the full link as a clickable link, and "Tap through it. Hold to pause." Don't show the JSON (it spoils the surprise).
 
-If you can't run code: reply with one short teaser line, the JSON in a single code block, and: "Copy that block, open whywhyjoe.github.io/ai-wrapped, tap 'Your AI gave you a block of text instead of a link?', paste it, and hit Play it."
+If you can't run code: reply with one short teaser line, the JSON in a single code block, and: "Copy that block, open whywhyjoe.github.io/chatgpt-claude-wrapped, tap 'Your AI gave you a block of text instead of a link?', paste it, and hit Play it."

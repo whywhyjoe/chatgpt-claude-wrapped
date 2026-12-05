@@ -6,7 +6,7 @@ That covers the 2 a.m. rabbit hole, the tiny request that turned into a three-we
 
 Free. No signup, no app, no upload.
 
-**[Make yours](https://whywhyjoe.github.io/ai-wrapped/)** · **[See a sample](https://whywhyjoe.github.io/ai-wrapped/#sample)**
+**[Make yours](https://whywhyjoe.github.io/chatgpt-claude-wrapped/)** · **[See a sample](https://whywhyjoe.github.io/chatgpt-claude-wrapped/#sample)**
 
 ![AI Wrapped slides: secret sauce prompt, most tokens wasted, latest-night ramble and unhinged](docs/preview.jpg)
 
@@ -15,7 +15,7 @@ Free. No signup, no app, no upload.
 Copy this into your AI:
 
 ```
-Make my Wrapped: whywhyjoe.github.io/ai-wrapped/go.txt
+Make my Wrapped: whywhyjoe.github.io/chatgpt-claude-wrapped/go.txt
 ```
 
 It sends back a link. Tap it, tap through, and screenshot the good ones for the group chat.
@@ -63,7 +63,7 @@ This one is unofficial and free. It works across ChatGPT, Claude, Gemini, Copilo
 Paste the same line into Codex or Claude Code. Coding agents read your local session history instead of cloud chat history, so your Wrapped is about what you built and how you talked to it while building.
 
 **My AI gave me a block of text instead of a link.**
-Some setups can't run code. Copy the block, open [the site](https://whywhyjoe.github.io/ai-wrapped/), tap **"Your AI gave you a block of text instead of a link?"**, paste it, and hit **Play it**.
+Some setups can't run code. Copy the block, open [the site](https://whywhyjoe.github.io/chatgpt-claude-wrapped/), tap **"Your AI gave you a block of text instead of a link?"**, paste it, and hit **Play it**.
 
 **It doesn't know much about me.**
 Turn on chat history or memory (see the table above), then paste the line again in a new chat.
@@ -82,7 +82,7 @@ The AI writes your Wrapped as a small block of data, compresses it and puts it i
 
 ## Fork it
 
-Change the `whywhyjoe.github.io/ai-wrapped` addresses in `go.txt`, then turn on GitHub Pages. The player works out its own address.
+Change the `whywhyjoe.github.io/chatgpt-claude-wrapped` addresses in `go.txt`, then turn on GitHub Pages. The player works out its own address.
 
 ---
 
