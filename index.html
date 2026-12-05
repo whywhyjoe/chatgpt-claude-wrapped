@@ -153,7 +153,12 @@ h1 .w,.reveal .w{display:inline-block;opacity:0;transform:translateY(.4em);trans
 .again:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 
 .big.long{font-size:20cqw}
+.big.xl{font-size:14cqw}
+.big.xl small,.big.long small{display:block;margin:.15em 0 0;font-size:.45em}
 
+.fit{display:flex;flex-direction:column;transform-origin:left center}
+.measure *{transition:none!important;animation:none!important}
+.measure .w,.measure .cap,.measure .row,.measure .stop,.measure .sticker,.measure .chip,.measure .esc span,.measure .mock,.measure .box,.measure .unh,.measure .tag,.measure .label{opacity:1!important;transform:none!important}
 .land{position:absolute;inset:0;z-index:6;color:var(--fg);padding:9cqh 7cqw 6cqh;display:flex;flex-direction:column;gap:2.2cqh;overflow-y:auto}
 .land h1{margin:1cqh 0 0;font-size:15cqw}
 .land p{margin:0;font-weight:650;font-size:clamp(16px,4.8cqw,21px);line-height:1.3;max-width:30ch}
@@ -228,7 +233,8 @@ const words=s=>esc(s).split(" ").map((w,i)=>`<span class="w" style="--i:${i}">${
 const arr=v=>Array.isArray(v)?v:(v==null?[]:[v]);
 const pair=v=>Array.isArray(v)?v:(typeof v==="object"&&v?[v.title??v.t??"",v.sub??v.s??""]:[String(v),""]);
 const COLS=["--a","--paper","--b","--c"],ROTS=["-4deg","3deg","-2deg","2deg","5deg"];
-const emo=(s,i)=>s.emoji?`<span class="emo" aria-hidden="true" style="--ex:66%;--ey:9%;--es:20cqw;--er:${i%2?-10:12}deg">${esc(String(s.emoji).slice(0,8))}</span>`:"";
+const oneEmoji=v=>{v=String(v||"").trim();try{return [...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(v)][0]?.segment||""}catch(_){return [...v][0]||""}};
+const emo=(s,i)=>{const e=oneEmoji(s.emoji);return e?`<span class="emo" aria-hidden="true" style="--ex:66%;--ey:9%;--es:20cqw;--er:${i%2?-10:12}deg">${esc(e)}</span>`:""};
 const caps=(s,d1,d2)=>`${s.cap?`<p class="cap" style="--dl:${d1}s">${md(s.cap)}</p>`:""}${s.cap2?`<p class="cap" style="--dl:${d2??d1+1.3}s">${md(s.cap2)}</p>`:""}`;
 const lab=s=>s.label?`<p class="label">${esc(s.label)}</p>`:"";
 const tagx=s=>s.tag?`<span class="tag">${esc(s.tag)}</span>`:(s.label?`<span class="tag">${esc(s.label)}</span>`:"");
@@ -247,7 +253,7 @@ const R={
  shout:s=>`${lab(s)}<div class="box" id="box"><span class="typed" id="typed"></span></div>${caps(s,5.2)}`,
  stickers:s=>{const it=arr(s.items).slice(0,5).map(pair);return `<div class="unh">${esc(s.title||"UNHINGED")}</div><div class="stk">${it.map((t,i)=>`<div class="sticker" style="--i:${i};--r:${ROTS[i%5]};--cb:var(${COLS[i%4]})"><b>${esc(t[0])}</b>${t[1]?`<span>${esc(t[1])}</span>`:""}</div>`).join("")}</div>${caps(s,1.2+it.length*.9+.4)}`},
  chips:s=>{const ch=arr(s.chips).slice(0,10);return `${lab(s)}<div class="chips">${ch.map((c,i)=>`<span class="chip" style="--i:${i};--r:${ROTS[i%5]};--cb:var(${COLS[i%4]})">${esc(c)}</span>`).join("")}</div>${caps(s,.6+ch.length*.16+.6,.6+ch.length*.16+2)}`},
- stat:s=>`${lab(s)}<div class="big${String(s.big).length>3?" long":""}" data-count="${esc(s.big)}">${esc(s.big)}<small>${esc(s.unit||"")}</small></div>${s.ruler?`<div class="ruler"><span>${esc(s.ruler===true?"":s.ruler)}</span></div>`:""}${caps(s,1.8,3)}`,
+ stat:s=>`${lab(s)}<div class="big${String(s.big).length>5?" xl":String(s.big).length>3?" long":""}" data-count="${esc(s.big)}">${esc(s.big)}<small>${esc(s.unit||"")}</small></div>${s.ruler?`<div class="ruler"><span>${esc(s.ruler===true?"":s.ruler)}</span></div>`:""}${caps(s,1.8,3)}`,
  outro:s=>`${tagx(s)}<h1>${words(s.h)}</h1>${caps(s,1.4,2.6)}<div class="btns" style="margin-top:4cqh;position:relative;z-index:6"><button class="again btn" id="again">Watch again</button><button class="again btn alt" id="share">Copy link</button><a class="again btn alt" id="mine" href="${esc(BASE)}#make">Make yours</a></div>`
 };
 R.mock=R.chat;R.escalate=R.list;R.typed=R.shout;R.unhinged=R.stickers;
@@ -300,7 +306,8 @@ function show(i){
  clear();cur=Math.max(0,Math.min(N-1,i));const s=W.slides[cur];
  scene(lookFor(cur));
  const r=R[s.type]||R.reveal;
- stage.className="stage";stage.innerHTML=emo(s,cur)+r(s)+(sample?`<span class="samp">Sample: a made-up person</span>`:"");
+ stage.className="stage";stage.innerHTML=emo(s,cur)+`<div class="fit">${r(s)}</div>`+(sample?`<span class="samp">Sample: a made-up person</span>`:"");
+ fit();
  fills.forEach((f,k)=>f.style.width=k<cur?"100%":"0%");
  requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.add("on")));
  const big=stage.querySelector("[data-count]");if(big)later(()=>countUp(big),350);
@@ -311,6 +318,15 @@ function show(i){
  const mi=document.getElementById("mine");if(mi)mi.addEventListener("click",e=>{e.stopPropagation()});
  elapsed=0;t0=performance.now();
 }
+/* measure the slide in its finished state; if it's taller than the card, scale it down */
+function fit(){
+ const f=stage.querySelector(".fit");if(!f)return;f.style.scale="";
+ const cs=getComputedStyle(stage),room=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ stage.classList.add("measure");const need=f.scrollHeight;stage.classList.remove("measure");
+ if(need>room)f.style.scale=Math.max(.6,room/need);
+}
+window.addEventListener("resize",()=>{if(mode==="play")fit()});
+document.fonts?.ready.then(()=>{if(mode==="play")fit()});
 function tick(now){
  if(mode==="play"){if(!paused)elapsed+=now-t0;t0=now;const s=W.slides[cur];const p=Math.min(1,elapsed/(s.dur||durFor(s)));fills[cur].style.width=(p*100)+"%";if(p>=1&&cur<N-1)show(cur+1)}
  requestAnimationFrame(tick);
@@ -330,10 +346,24 @@ const b64u=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"
 const unb64u=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const bin=atob(s);return Uint8Array.from(bin,c=>c.charCodeAt(0))};
 async function gunzip(bytes){const ds=new DecompressionStream("gzip");const r=new Blob([bytes]).stream().pipeThrough(ds);return await new Response(r).text()}
 async function gzip(text){const cs=new CompressionStream("gzip");const r=new Blob([text]).stream().pipeThrough(cs);return new Uint8Array(await new Response(r).arrayBuffer())}
+const cut=(v,n)=>{v=String(v??"");return v.length>n?v.slice(0,n-1).trimEnd()+"\u2026":v};
+const CAP={h:90,tag:40,label:40,cap:150,cap2:150,bubble:140,ask:90,text:80,time:12,big:8,unit:10,badge:16,title:12,emoji:8};
+function tidy(s){
+ for(const k in CAP)if(s[k]!=null&&typeof s[k]!=="boolean")s[k]=cut(s[k],CAP[k]);
+ if(s.items)s.items=arr(s.items).slice(0,14).map(x=>Array.isArray(x)?[cut(x[0],60),cut(x[1],80)]:cut(x,40));
+ if(s.stops)s.stops=arr(s.stops).slice(0,5).map(x=>{const p=pair(x);return [cut(p[0],50),cut(p[1],50)]});
+ if(s.chips)s.chips=arr(s.chips).slice(0,10).map(x=>cut(x,22));
+ if(s.buttons)s.buttons=arr(s.buttons).slice(0,3).map(x=>cut(x,14));
+ if(s.typed)s.typed=arr(s.typed).slice(0,4).map(x=>cut(x,40));
+ if(s.lines)s.lines=arr(s.lines).slice(0,4).map(x=>cut(x,80));
+ if(s.ruler&&s.ruler!==true)s.ruler=cut(s.ruler,16);
+ return s;
+}
 function clean(d){
  if(!d||!Array.isArray(d.slides))throw new Error("No slides found in that data.");
+ d.name=cut(d.name||"",24);d.tool=cut(d.tool||"AI",16);
  const ok=Object.keys(R);
- d.slides=d.slides.filter(s=>s&&typeof s==="object"&&ok.includes(s.type)).slice(0,16);
+ d.slides=d.slides.filter(s=>s&&typeof s==="object"&&ok.includes(s.type)).slice(0,16).map(tidy);
  if(!d.slides.length)throw new Error("None of the slides had a type I know.");
  if(d.slides[0].type!=="title")d.slides.unshift({type:"title",tag:`${d.tool||"AI"} Wrapped ${d.year||""}`.trim(),h:`${d.name||"You"} and ${d.tool||"AI"} had a year.`});
  if(d.slides[d.slides.length-1].type!=="outro")d.slides.push({type:"outro",tag:"That's a wrap",h:"See you next year."});
