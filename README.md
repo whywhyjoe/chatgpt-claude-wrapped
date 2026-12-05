@@ -15,7 +15,7 @@ Free. No signup, no app, no upload.
 Copy this into your AI:
 
 ```
-Make my Wrapped: whywhyjoe.github.io/chatgpt-claude-wrapped/go.txt
+Make my AI Wrapped from my chat history using whywhyjoe.github.io/chatgpt-claude-wrapped/go.txt
 ```
 
 It sends back a link. Tap it, tap through, and screenshot the good ones for the group chat.
