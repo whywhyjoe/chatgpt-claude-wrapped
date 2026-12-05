@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Wrapped</title>
-<meta name="description" content="Your year with Claude or ChatGPT, roasted. One paste to make yours.">
+<title>AI Wrapped: ChatGPT Wrapped, Claude Wrapped and more. Your year of AI chats, roasted.</title>
+<meta name="description" content="Get your ChatGPT Wrapped, Claude Wrapped or Gemini Wrapped in one paste. A free, Spotify Wrapped-style recap of your year of AI chats: your most unhinged prompts, latest-night rambles and loudest messages. No signup, no upload.">
+<link rel="canonical" href="https://whywhyjoe.github.io/ai-wrapped/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whywhyjoe.github.io/ai-wrapped/">
+<meta property="og:title" content="AI Wrapped: your year of AI chats, roasted">
+<meta property="og:description" content="ChatGPT Wrapped, Claude Wrapped, Gemini Wrapped. Paste one line into your AI and get a Spotify Wrapped-style story of your year.">
+<meta property="og:image" content="https://whywhyjoe.github.io/ai-wrapped/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Wrapped: your year of AI chats, roasted">
+<meta name="twitter:description" content="ChatGPT Wrapped, Claude Wrapped, Gemini Wrapped. One paste, no signup.">
+<meta name="twitter:image" content="https://whywhyjoe.github.io/ai-wrapped/og.png">
+<meta name="theme-color" content="#cdf564">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff4fa3'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' font-family='Arial' font-weight='900' fill='%2316141f'%3EW%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Wrapped","alternateName":["ChatGPT Wrapped","Claude Wrapped","Gemini Wrapped","Codex Wrapped"],"url":"https://whywhyjoe.github.io/ai-wrapped/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free, Spotify Wrapped-style recap of your year of chats with ChatGPT, Claude, Gemini, Copilot or Codex. Paste one line into your AI to make yours."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -158,6 +173,7 @@ h1 .w,.reveal .w{display:inline-block;opacity:0;transform:translateY(.4em);trans
 </style>
 </head>
 <body>
+<noscript><h1>AI Wrapped: ChatGPT Wrapped, Claude Wrapped and more</h1><p>Paste "Make my Wrapped: whywhyjoe.github.io/ai-wrapped/go.txt" into ChatGPT, Claude, Gemini, Copilot or Codex to get a Spotify Wrapped-style recap of your year of AI chats. Turn on JavaScript to play it.</p></noscript>
 <main class="story" id="story" aria-roledescription="story" aria-label="AI Wrapped">
   <div id="scenes"></div>
   <div class="bars" id="bars"></div>
@@ -336,8 +352,8 @@ function landing(err){
  mode="land";clear();scene(LAND_LOOK);stage.innerHTML="";bars.style.display=tap.style.display=pp.style.display="none";
  document.getElementById("who").textContent="AI Wrapped";
  const L=document.createElement("section");L.className="land";
- L.innerHTML=`${err?`<div class="err">${esc(err)}</div>`:""}<span class="tag" style="opacity:1;transform:rotate(-3deg)">Claude or ChatGPT</span><h1>Your AI Wrapped.</h1><p>Your year of chats, lovingly roasted. It takes one paste.</p>
- <div class="step">Paste this into Claude or ChatGPT</div><div class="paste" id="ol">${esc(ONE_LINER)}<small>Works best with chat history or memory turned on.</small></div>
+ L.innerHTML=`${err?`<div class="err">${esc(err)}</div>`:""}<span class="tag" style="opacity:1;transform:rotate(-3deg)">ChatGPT, Claude, Gemini</span><h1>Your AI Wrapped.</h1><p>Your year of chats, lovingly roasted. It takes one paste.</p>
+ <div class="step">Paste this into your AI</div><div class="paste" id="ol">${esc(ONE_LINER)}<small>ChatGPT, Claude, Gemini, Copilot, Codex. Works best with chat history or memory turned on.</small></div>
  <div class="btns"><button class="btn" id="cp">Copy it</button><button class="btn alt" id="demo">See a sample</button></div>
  <details><summary>Your AI gave you a block of text instead of a link?</summary><textarea id="ta" placeholder="Paste it here"></textarea><div class="btns" style="margin-top:8px"><button class="btn" id="go">Play it</button></div></details>`;
  story.appendChild(L);
